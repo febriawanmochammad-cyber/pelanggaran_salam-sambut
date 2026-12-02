@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SMKN 47 JAKARTA - Salam Sambut Pagi | Pendataan Pelanggaran Siswa/i</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='36' fill='%2325469c'/%3E%3Cpath d='M100 38 L164 72 L152 152 L100 174 L48 152 L36 72 Z' fill='%23c4cdd9' stroke='%23000' stroke-width='4'/%3E%3Cpolygon points='100,48 82,88 100,145 118,88' fill='%23f58220'/%3E%3Cpolygon points='76,74 64,104 94,146 84,102' fill='%23f58220'/%3E%3Cpolygon points='124,74 136,104 106,146 116,102' fill='%23f58220'/%3E%3Cpath d='M48 152 L54 114 L100 156 L146 114 L152 152 L100 174 Z' fill='%23d5c98a' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono untuk keterbacaan maksimal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Optimasi sentuhan & kontras luar ruangan */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .touch-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .touch-btn:active {
+            transform: scale(0.98);
+        }
+        /* Animasi Toast */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Custom scrollbar rapi */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
+        <div id="toast-box" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-2 font-bold text-sm sm:text-base toast-enter">
+            <span id="toast-icon"></span>
+            <span id="toast-message" class="flex-1"></span>
+        </div>
+    </div>
+
+    <!-- Header Utama Kontras Tinggi -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b-4 border-amber-400">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <!-- Identitas Sekolah & Program -->
+                <div class="flex items-center gap-3">
+                    <!-- Logo Resmi SMK NEGERI 47 JAKARTA (SVG Vektor Presisi) -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl overflow-hidden shadow-md ring-1 ring-white/20 bg-[#25469c]">
+                        <svg viewBox="0 0 220 220" class="w-full h-full block" role="img" aria-label="Logo SMK Negeri 47 Jakarta">
+                            <defs>
+                                <!-- Gradasi Latar Belakang Kotak Biru -->
+                                <linearGradient id="smk47-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4e73c9"/>
+                                    <stop offset="50%" stop-color="#2c4ea3"/>
+                                    <stop offset="100%" stop-color="#1d3882"/>
+                                </linearGradient>
+                                <!-- Gradasi Tiga Nyala Api / Kristal -->
+                                <linearGradient id="smk47-flame" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#e33e19"/>
+                                    <stop offset="45%" stop-color="#f78b1e"/>
+                                    <stop offset="100%" stop-color="#ffe026"/>
+                                </linearGradient>
+                                <!-- Gradasi Cincin Biru -->
+                                <linearGradient id="smk47-ring" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#223e8c"/>
+                                    <stop offset="50%" stop-color="#7c9ae0"/>
+                                    <stop offset="100%" stop-color="#223e8c"/>
+                                </linearGradient>
+                                <!-- Path Melengkung Teks Atas -->
+                                <path id="smk47-top-arc" d="M 32,64 A 96,74 0 0,1 188,64"/>
+                                <!-- Bayangan Teks -->
+                                <filter id="smk47-text-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#091536" flood-opacity="0.75"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Bingkai Kotak Membulat Biru -->
+                            <rect x="0" y="0" width="220" height="220" rx="40" fill="url(#smk47-bg)"/>
+                            
+                            <!-- Aksen Kilau Diagonal Halus -->
+                            <path d="M 0,135 Q 110,115 220,55 L 220,0 L 0,0 Z" fill="#ffffff" opacity="0.09"/>
+
+                            <!-- Teks Melengkung Atas: SMK NEGERI 47 -->
+                            <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.8" filter="url(#smk47-text-shadow)">
+                                <textPath href="#smk47-top-arc" startOffset="50%" text-anchor="middle">SMK NEGERI 47</textPath>
+                            </text>
+
+                            <!-- Perisai Segi Lima Abu-abu Kebiruan -->
+                            <path d="M 110,48 L 178,86 L 164,166 L 110,186 L 56,166 L 42,86 Z"
+                                  fill="#c4cdd9" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+                            
+                            <!-- Aksen Kilau Di Dalam Perisai -->
+                            <path d="M 110,50 L 176,87 L 171,115 Q 110,130 46,138 L 44,87 Z" fill="#ffffff" opacity="0.18"/>
+
+                            <!-- Bayangan Hitam Bawah di Dalam Perisai -->
+                            <ellipse cx="110" cy="171" rx="45" ry="9" fill="#090d16"/>
+
+                            <!-- Kubah Cokelat Krem di Belakang Api -->
+                            <path d="M 65,154 Q 110,104 155,154 L 110,175 Z"
+                                  fill="#a69b7c" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+
+                            <!-- Cincin Elips Biru Tempat Keluarnya Nyala Api -->
+                            <ellipse cx="110" cy="151" rx="22" ry="6.5" fill="none" stroke="url(#smk47-ring)" stroke-width="4.5"/>
+
+                            <!-- Tiga Nyala Api / Kristal Tengah -->
+                            <!-- Api Tengah Utama -->
+                            <polygon points="110,58 92,98 110,158 128,98" fill="url(#smk47-flame)"/>
+                            <!-- Api Kiri -->
+                            <polygon points="84,84 72,115 104,159 94,113" fill="url(#smk47-flame)"/>
+                            <!-- Api Kanan -->
+                            <polygon points="136,84 148,115 116,159 126,113" fill="url(#smk47-flame)"/>
+
+                            <!-- Bagian Depan Cincin Biru (Menutup Pangkal Api) -->
+                            <path d="M 88,151 A 22,6.5 0 0,0 132,151" fill="none" stroke="url(#smk47-ring)" stroke-width="4.5" stroke-linecap="round"/>
+
+                            <!-- Dua Lipatan / Sayap Krem Kekuningan di Bawah -->
+                            <!-- Sayap Kiri -->
+                            <path d="M 56,165 L 63,124 L 122,175 L 110,184 Z"
+                                  fill="#d5c98a" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+                            <!-- Sayap Kanan -->
+                            <path d="M 164,165 L 157,124 L 98,175 L 110,184 Z"
+                                  fill="#d5c98a" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <!-- Untaian Kapas di Sisi Kiri Perisai -->
+                            <g stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Tangkai Kapas -->
+                                <path d="M 83,68 Q 52,102 64,146" fill="none"/>
+                                <!-- Kuntum Kapas (dari atas ke bawah) -->
+                                <path d="M 81,66 C 77,63 73,67 76,71 C 74,74 79,77 82,73 C 86,74 87,68 81,66 Z" fill="#ffffff"/>
+                                <path d="M 73,74 C 68,71 64,76 68,80 C 66,83 71,86 75,82 C 79,83 80,77 73,74 Z" fill="#ffffff"/>
+                                <path d="M 66,84 C 61,81 57,86 61,91 C 59,94 64,97 68,93 C 72,94 73,87 66,84 Z" fill="#ffffff"/>
+                                <path d="M 60,96 C 54,93 50,99 55,104 C 53,108 59,111 63,106 C 68,107 69,99 60,96 Z" fill="#ffffff"/>
+                                <path d="M 56,110 C 50,107 46,114 51,119 C 49,123 56,126 60,121 C 65,122 66,113 56,110 Z" fill="#ffffff"/>
+                                <path d="M 56,125 C 49,123 46,130 51,135 C 50,140 57,142 61,137 C 66,137 66,128 56,125 Z" fill="#ffffff"/>
+                                <path d="M 60,139 C 54,138 51,145 56,149 C 56,153 62,155 66,150 C 70,150 70,142 60,139 Z" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Untaian Padi di Sisi Kanan Perisai -->
+                            <g fill="#0f172a" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round">
+                                <!-- Tangkai Padi -->
+                                <path d="M 137,68 Q 168,104 156,148" fill="none" stroke-width="2.2"/>
+                                <!-- Bulir Padi -->
+                                <ellipse cx="137" cy="66" rx="2.5" ry="5" transform="rotate(-25 137 66)"/>
+                                <ellipse cx="145" cy="73" rx="2.5" ry="5.5" transform="rotate(-15 145 73)"/>
+                                <ellipse cx="137" cy="77" rx="2.3" ry="5" transform="rotate(-48 137 77)"/>
+                                <ellipse cx="152" cy="83" rx="2.6" ry="5.8" transform="rotate(-5 152 83)"/>
+                                <ellipse cx="143" cy="87" rx="2.4" ry="5.2" transform="rotate(-42 143 87)"/>
+                                <ellipse cx="158" cy="95" rx="2.7" ry="6" transform="rotate(8 158 95)"/>
+                                <ellipse cx="148" cy="98" rx="2.5" ry="5.5" transform="rotate(-35 148 98)"/>
+                                <ellipse cx="161" cy="108" rx="2.7" ry="6" transform="rotate(18 161 108)"/>
+                                <ellipse cx="151" cy="110" rx="2.5" ry="5.5" transform="rotate(-28 151 110)"/>
+                                <ellipse cx="162" cy="122" rx="2.7" ry="6" transform="rotate(26 162 122)"/>
+                                <ellipse cx="152" cy="123" rx="2.5" ry="5.5" transform="rotate(-20 152 123)"/>
+                                <ellipse cx="160" cy="135" rx="2.6" ry="5.8" transform="rotate(34 160 135)"/>
+                                <ellipse cx="151" cy="135" rx="2.4" ry="5.2" transform="rotate(-12 151 135)"/>
+                            </g>
+
+                            <!-- Teks Bawah: JAKARTA -->
+                            <text x="110" y="208" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="1.2" filter="url(#smk47-text-shadow)">
+                                JAKARTA
+                            </text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                                SMKN 47 JAKARTA
+                            </h1>
+                        </div>
+                        <p class="text-xs sm:text-sm text-amber-300 font-bold">
+                            Salam Sambut Pagi &bull; Pendataan Pelanggaran Siswa/i
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tanggal & Jam Digital Real-Time -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+                        <i data-lucide="calendar" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span id="header-date">Memuat tanggal...</span>
+                    </div>
+                    <div class="h-4 w-px bg-slate-600"></div>
+                    <div class="flex items-center gap-1.5 font-mono text-sm sm:text-base font-bold text-amber-400">
+                        <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+                        <span id="header-clock">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Utama -->
+            <nav class="grid grid-cols-2 gap-2.5 mt-3.5" aria-label="Navigasi Utama">
+                <button type="button" id="tab-btn-input" onclick="switchTab('input')"
+                    class="touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-amber-400 text-slate-950 border-amber-400 shadow-sm">
+                    <i data-lucide="clipboard-edit" class="w-5 h-5"></i>
+                    <span>Input Cepat</span>
+                </button>
+                <button type="button" id="tab-btn-rekap" onclick="switchTab('rekap')"
+                    class="touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span>Rekap & Riwayat</span>
+                    <span id="badge-today-count" class="ml-0.5 px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-rose-600 text-white">
+                        0
+                    </span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-6">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: FORM INPUT CEPAT (MOBILE-FIRST)     -->
+        <!-- ========================================== -->
+        <section id="view-input" class="space-y-5">
+            <form id="violation-form" novalidate class="space-y-5">
+                
+                <!-- 1. Input Nama Siswa -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border-2 border-slate-200">
+                    <label for="student-name" class="flex items-center justify-between text-base sm:text-lg font-extrabold text-slate-900 mb-2">
+                        <span class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm flex items-center justify-center font-bold">1</span>
+                            Nama Siswa / Siswi
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-800">Wajib</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="student-name" name="studentName" required autocomplete="off"
+                            placeholder="Ketik nama lengkap siswa..."
+                            class="w-full text-lg sm:text-xl font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium bg-slate-50 border-2 border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/15 rounded-xl px-4 py-3.5 pr-11 outline-none transition-all uppercase">
+                        <button type="button" id="clear-name-btn" onclick="clearStudentName()" title="Hapus nama"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p id="error-name" class="hidden mt-2 text-sm font-bold text-rose-600 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>Nama siswa/siswi wajib diisi!</span>
+                    </p>
+                </div>
+
+                <!-- 2. Pemilih Kelas Berdasarkan Angkatan -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border-2 border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-slate-900">
+                            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm flex items-center justify-center font-bold">2</span>
+                            Pilih Kelas
+                        </label>
+                        <span id="selected-class-indicator" class="text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
+                            Belum dipilih
+                        </span>
+                    </div>
+
+                    <!-- Filter Tab Angkatan (X, XI, XII) -->
+                    <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-xl border border-slate-200 mb-3.5">
+                        <button type="button" onclick="selectGrade('X')" id="grade-tab-X"
+                            class="touch-btn py-2.5 px-3 rounded-lg font-extrabold text-sm sm:text-base transition-all bg-slate-900 text-white shadow">
+                            Kelas X
+                        </button>
+                        <button type="button" onclick="selectGrade('XI')" id="grade-tab-XI"
+                            class="touch-btn py-2.5 px-3 rounded-lg font-extrabold text-sm sm:text-base transition-all text-slate-700 hover:bg-slate-200">
+                            Kelas XI
+                        </button>
+                        <button type="button" onclick="selectGrade('XII')" id="grade-tab-XII"
+                            class="touch-btn py-2.5 px-3 rounded-lg font-extrabold text-sm sm:text-base transition-all text-slate-700 hover:bg-slate-200">
+                            Kelas XII
+                        </button>
+                    </div>
+
+                    <!-- Grid Tombol Pilihan Kelas -->
+                    <div id="class-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+
+                    <p id="error-class" class="hidden mt-2.5 text-sm font-bold text-rose-600 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>Silakan pilih salah satu kelas terlebih dahulu!</span>
+                    </p>
+                </div>
+
+                <!-- 3. Tombol Pilihan Pelanggaran (Multi-Select) -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border-2 border-slate-200">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-slate-900">
+                            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm flex items-center justify-center font-bold">3</span>
+                            Jenis Pelanggaran
+                        </label>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Bisa pilih > 1</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium mb-3.5">
+                        Ketuk satu atau beberapa pelanggaran yang ditemukan:
+                    </p>
+
+                    <!-- Grid Tombol Besar Pelanggaran Utama -->
+                    <div id="violation-buttons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+
+                    <!-- Input Pelanggaran Lainnya (Opsional) -->
+                    <div class="mt-4 pt-4 border-t-2 border-dashed border-slate-200">
+                        <label for="other-violation" class="block text-sm font-extrabold text-slate-800 mb-1.5">
+                            Pelanggaran Lainnya <span class="text-slate-500 font-semibold">(Opsional)</span>
+                        </label>
+                        <input type="text" id="other-violation" name="otherViolation" autocomplete="off"
+                            placeholder="Contoh: Rambut panjang, tidak pakai topi, terlambat..."
+                            class="w-full text-base font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal bg-slate-50 border-2 border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/15 rounded-xl px-4 py-3 outline-none transition-all">
+                    </div>
+
+                    <p id="error-violation" class="hidden mt-2.5 text-sm font-bold text-rose-600 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>Pilih minimal 1 pelanggaran atau isi kolom pelanggaran lainnya!</span>
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi Utama: Kirim & Simpan -->
+                <div class="pt-1 pb-4">
+                    <button type="submit" id="submit-btn"
+                        class="touch-btn w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-emerald-600/25 border-b-4 border-emerald-800 flex items-center justify-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                        <span>Kirim & Simpan Data</span>
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: REKAP HARIAN, RIWAYAT & EKSPOR      -->
+        <!-- ========================================== -->
+        <section id="view-rekap" class="hidden space-y-5">
+            
+            <!-- Kontrol Filter Tanggal (Pemisahan Data Harian) -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border-2 border-slate-200 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-5 h-5 text-blue-600"></i>
+                            <span>Filter Tanggal Pencatatan</span>
+                        </h2>
+                        <p id="active-filter-label" class="text-xs sm:text-sm font-semibold text-blue-700 mt-0.5">
+                            Menampilkan data: Hari Ini
+                        </p>
+                    </div>
+
+                    <!-- Tombol Export CSV / Excel -->
+                    <button type="button" onclick="exportToCSV()"
+                        class="touch-btn inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm border-b-2 border-emerald-800">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        <span>Export CSV / Excel</span>
+                    </button>
+                </div>
+
+                <!-- Tombol Cepat & Date Picker -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+                    <div class="sm:col-span-7 grid grid-cols-3 gap-2">
+                        <button type="button" id="filter-btn-today" onclick="setDateFilterMode('today')"
+                            class="touch-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition-all">
+                            Hari Ini
+                        </button>
+                        <button type="button" id="filter-btn-yesterday" onclick="setDateFilterMode('yesterday')"
+                            class="touch-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition-all">
+                            Kemarin
+                        </button>
+                        <button type="button" id="filter-btn-all" onclick="setDateFilterMode('all')"
+                            class="touch-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition-all">
+                            Semua Tanggal
+                        </button>
+                    </div>
+                    <div class="sm:col-span-5 relative">
+                        <input type="date" id="date-picker-input" onchange="onDatePickerChange(this.value)"
+                            aria-label="Pilih tanggal spesifik"
+                            class="w-full py-2 px-3 rounded-xl border-2 border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-600 font-bold text-sm text-slate-900 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Statistik (Cards) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                <!-- Total Siswa -->
+                <div class="col-span-2 sm:col-span-1 bg-slate-900 text-white p-3.5 rounded-2xl border-2 border-slate-800 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Total Siswa</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                        <span id="stat-total" class="text-3xl font-extrabold text-amber-400">0</span>
+                        <span class="text-xs font-semibold text-slate-400">siswa</span>
+                    </div>
+                </div>
+                <!-- Tidak Menggunakan Dasi -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-600">Tanpa Dasi</span>
+                    <span id="stat-dasi" class="text-2xl font-extrabold text-rose-600 mt-1">0</span>
+                </div>
+                <!-- Tidak Menggunakan Gesper -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-600">Tanpa Gesper</span>
+                    <span id="stat-gesper" class="text-2xl font-extrabold text-amber-600 mt-1">0</span>
+                </div>
+                <!-- Kaos Kaki Pendek -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-600">Kaos Kaki</span>
+                    <span id="stat-kaoskaki" class="text-2xl font-extrabold text-blue-600 mt-1">0</span>
+                </div>
+                <!-- Sepatu Tidak Sesuai -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-600">Sepatu</span>
+                    <span id="stat-sepatu" class="text-2xl font-extrabold text-purple-600 mt-1">0</span>
+                </div>
+                <!-- Lainnya -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-600">Lainnya</span>
+                    <span id="stat-lainnya" class="text-2xl font-extrabold text-slate-800 mt-1">0</span>
+                </div>
+            </div>
+
+            <!-- Pencarian & Daftar Riwayat -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
+                <!-- Bar Pencarian -->
+                <div class="p-4 border-b-2 border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="renderRecords()"
+                            placeholder="Cari nama siswa atau kelas (misal: X DKV, XI AKL 1)..."
+                            class="w-full pl-11 pr-10 py-2.5 rounded-xl border-2 border-slate-300 bg-white focus:border-blue-600 font-semibold text-sm sm:text-base text-slate-900 outline-none">
+                        <button type="button" id="clear-search-btn" onclick="clearSearch()"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="text-xs font-bold text-slate-500 text-right shrink-0">
+                        Menampilkan <span id="filtered-count" class="text-slate-900">0</span> data
+                    </div>
+                </div>
+
+                <!-- Tampilan Tabel Desktop (md ke atas) -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b-2 border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                <th class="py-3.5 px-4 w-36">Waktu</th>
+                                <th class="py-3.5 px-4">Nama Siswa/i</th>
+                                <th class="py-3.5 px-4 w-32">Kelas</th>
+                                <th class="py-3.5 px-4">Pelanggaran</th>
+                                <th class="py-3.5 px-4 w-20 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body" class="divide-y divide-slate-200 text-sm font-medium">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tampilan Kartu Mobile (di bawah md) -->
+                <div id="records-mobile-list" class="md:hidden divide-y-2 divide-slate-100">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden py-12 px-4 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="clipboard-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Tidak Ada Data Pelanggaran</h3>
+                    <p id="empty-state-desc" class="text-xs sm:text-sm text-slate-500 font-medium max-w-sm mx-auto mt-1">
+                        Belum ada catatan pelanggaran siswa pada tanggal yang dipilih.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Utilitas Data Contoh -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-xs text-slate-500">
+                <span>Data tersimpan otomatis di perangkat ini (LocalStorage).</span>
+                <button type="button" onclick="openResetSampleModal()"
+                    class="font-bold text-slate-600 hover:text-blue-700 underline underline-offset-2 py-1">
+                    Muat Ulang Data Contoh (Hari Ini & Kemarin)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Singkat -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs font-semibold text-slate-500">
+        SMKN 47 JAKARTA &bull; Sistem Pendataan Salam Sambut Pagi &bull; Tim Kesiswaan &amp; Guru Piket
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL KONFIRMASI HAPUS DATA                -->
+    <!-- ========================================== -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Hapus Data Pelanggaran?</h3>
+            <p class="text-sm text-slate-600 font-medium mt-1.5">
+                Anda akan menghapus catatan pelanggaran atas nama:
+            </p>
+            <div id="delete-target-info" class="mt-3 p-3 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-900">
+                -
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button type="button" onclick="closeDeleteModal()"
+                    class="touch-btn py-3 px-4 rounded-xl font-extrabold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">
+                    Batal
+                </button>
+                <button type="button" id="confirm-delete-btn"
+                    class="touch-btn py-3 px-4 rounded-xl font-extrabold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KONFIRMASI RESET DATA CONTOH         -->
+    <!-- ========================================== -->
+    <div id="sample-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-slate-200">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Muat Data Contoh?</h3>
+            <p class="text-sm text-slate-600 font-medium mt-1.5">
+                Ini akan menambahkan beberapa data simulasi untuk <strong>Hari Ini</strong> dan <strong>Kemarin</strong> guna menguji filter harian dan fitur Export CSV. Data yang sudah ada tidak akan dihapus.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button type="button" onclick="closeResetSampleModal()"
+                    class="touch-btn py-3 px-4 rounded-xl font-extrabold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">
+                    Batal
+                </button>
+                <button type="button" onclick="injectSampleData(true)"
+                    class="touch-btn py-3 px-4 rounded-xl font-extrabold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+                    Tambahkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // --- KONFIGURASI DATA SEKOLAH ---
+        const STORAGE_KEY = 'smk47_salam_sambut_pagi_v1';
+
+        const CLASSES_BY_GRADE = {
+            'X': ['X DKV', 'X PSPT', 'X MPLB', 'X AKL 1', 'X AKL 2', 'X BR 1', 'X BR 2'],
+            'XI': ['XI DKV', 'XI PSPT', 'XI MPLB', 'XI AKL 1', 'XI AKL 2', 'XI BR 1', 'XI BR 2'],
+            'XII': ['XII DKV', 'XII PSPT', 'XII MPLB', 'XII AKL 1', 'XII AKL 2', 'XII BR 1', 'XII BR 2']
+        };
+
+        const STANDARD_VIOLATIONS = [
+            { id: 'dasi', label: 'Tidak Menggunakan Dasi', short: 'Tanpa Dasi' },
+            { id: 'gesper', label: 'Tidak Menggunakan Gesper', short: 'Tanpa Gesper' },
+            { id: 'kaoskaki', label: 'Kaos Kaki Pendek', short: 'Kaos Kaki Pendek' },
+            { id: 'sepatu', label: 'Sepatu Tidak Sesuai', short: 'Sepatu Tidak Sesuai' }
+        ];
+
+        const INDONESIAN_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const INDONESIAN_MONTHS = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        // --- STATE APLIKASI ---
+        let records = [];
+        let selectedGrade = 'X';
+        let selectedClass = '';
+        let selectedViolations = new Set();
+        
+        // Filter State untuk Tab Rekap
+        let filterMode = 'today'; // 'today' | 'yesterday' | 'custom' | 'all'
+        let customFilterDate = '';  // YYYY-MM-DD
+        let recordIdToDelete = null;
+
+        // --- HELPER WAKTU LOKAL (ANTI TIMEZONE SHIFT) ---
+        function getLocalDateString(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getYesterdayDateString() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return getLocalDateString(d);
+        }
+
+        function formatIndonesianDateFull(dateStrYYYYMMDD) {
+            if (!dateStrYYYYMMDD) return '';
+            const [y, m, d] = dateStrYYYYMMDD.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const dayName = INDONESIAN_DAYS[dateObj.getDay()];
+            const monthName = INDONESIAN_MONTHS[m - 1];
+            return `${dayName}, ${d} ${monthName} ${y}`;
+        }
+
+        function getCurrentTimeHHMMSS(dateObj = new Date()) {
+            const h = String(dateObj.getHours()).padStart(2, '0');
+            const m = String(dateObj.getMinutes()).padStart(2, '0');
+            const s = String(dateObj.getSeconds()).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        // --- REAL-TIME CLOCK HEADER ---
+        function updateHeaderDateTime() {
+            const now = new Date();
+            const dayName = INDONESIAN_DAYS[now.getDay()];
+            const dayNum = now.getDate();
+            const monthName = INDONESIAN_MONTHS[now.getMonth()];
+            const year = now.getFullYear();
+
+            document.getElementById('header-date').textContent = `${dayName}, ${dayNum} ${monthName} ${year}`;
+            document.getElementById('header-clock').textContent = getCurrentTimeHHMMSS(now);
+        }
+
+        // --- PENYIMPANAN LOCALSTORAGE ---
+        function loadRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    records = JSON.parse(raw);
+                } else {
+                    // Inisialisasi data contoh otomatis jika belum pernah ada data
+                    injectSampleData(false);
+                }
+            } catch (err) {
+                console.error('Gagal membaca LocalStorage:', err);
+                records = [];
+            }
+            updateTodayBadge();
+        }
+
+        function saveRecords() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                updateTodayBadge();
+            } catch (err) {
+                console.error('Gagal menyimpan ke LocalStorage:', err);
+                showToast('Gagal menyimpan data ke memori browser!', 'error');
+            }
+        }
+
+        function updateTodayBadge() {
+            const todayStr = getLocalDateString();
+            const count = records.filter(r => r.date === todayStr).length;
+            const badge = document.getElementById('badge-today-count');
+            badge.textContent = count;
+        }
+
+        // --- DATA CONTOH (HARI INI & KEMARIN) ---
+        function injectSampleData(notify = true) {
+            const todayStr = getLocalDateString();
+            const yesterdayStr = getYesterdayDateString();
+            
+            const todayObj = new Date();
+            const yesterdayObj = new Date();
+            yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+
+            const sampleItems = [
+                {
+                    id: 'sample-' + Date.now() + '-1',
+                    date: todayStr,
+                    day: INDONESIAN_DAYS[todayObj.getDay()],
+                    time: '06:42:15',
+                    studentName: 'AHMAD FAUZAN',
+                    className: 'X DKV',
+                    violations: ['Tidak Menggunakan Dasi', 'Kaos Kaki Pendek']
+                },
+                {
+                    id: 'sample-' + Date.now() + '-2',
+                    date: todayStr,
+                    day: INDONESIAN_DAYS[todayObj.getDay()],
+                    time: '06:48:03',
+                    studentName: 'SITI NURHALIZA',
+                    className: 'XI AKL 1',
+                    violations: ['Sepatu Tidak Sesuai']
+                },
+                {
+                    id: 'sample-' + Date.now() + '-3',
+                    date: todayStr,
+                    day: INDONESIAN_DAYS[todayObj.getDay()],
+                    time: '06:55:40',
+                    studentName: 'DIMAS PRASETYO',
+                    className: 'XII BR 2',
+                    violations: ['Tidak Menggunakan Gesper', 'Rambut panjang']
+                },
+                {
+                    id: 'sample-' + Date.now() + '-4',
+                    date: yesterdayStr,
+                    day: INDONESIAN_DAYS[yesterdayObj.getDay()],
+                    time: '06:45:10',
+                    studentName: 'RINA AMELIA',
+                    className: 'X MPLB',
+                    violations: ['Tidak Menggunakan Dasi']
+                },
+                {
+                    id: 'sample-' + Date.now() + '-5',
+                    date: yesterdayStr,
+                    day: INDONESIAN_DAYS[yesterdayObj.getDay()],
+                    time: '06:51:29',
+                    studentName: 'BAGAS KARA',
+                    className: 'XI PSPT',
+                    violations: ['Kaos Kaki Pendek', 'Sepatu Tidak Sesuai']
+                }
+            ];
+
+            records = [...sampleItems, ...records];
+            saveRecords();
+            closeResetSampleModal();
+            if (notify) {
+                showToast('Data contoh Hari Ini & Kemarin berhasil dimuat!', 'success');
+                renderRecords();
+            }
+        }
+
+        // --- NAVIGASI TAB ---
+        function switchTab(tabName) {
+            const viewInput = document.getElementById('view-input');
+            const viewRekap = document.getElementById('view-rekap');
+            const btnInput = document.getElementById('tab-btn-input');
+            const btnRekap = document.getElementById('tab-btn-rekap');
+
+            if (tabName === 'input') {
+                viewInput.classList.remove('hidden');
+                viewRekap.classList.add('hidden');
+
+                btnInput.className = 'touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-amber-400 text-slate-950 border-amber-400 shadow-sm';
+                btnRekap.className = 'touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
+            } else {
+                viewInput.classList.add('hidden');
+                viewRekap.classList.remove('hidden');
+
+                btnRekap.className = 'touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-amber-400 text-slate-950 border-amber-400 shadow-sm';
+                btnInput.className = 'touch-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base border-2 transition-all bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
+
+                // Pastikan filter tanggal diperbarui saat masuk tab Rekap
+                updateFilterUI();
+                renderRecords();
+            }
+            lucide.createIcons();
+        }
+
+        // --- LOGIKA TAB 1: FORM INPUT CEPAT ---
+        function selectGrade(grade) {
+            selectedGrade = grade;
+            ['X', 'XI', 'XII'].forEach(g => {
+                const btn = document.getElementById(`grade-tab-${g}`);
+                if (g === grade) {
+                    btn.className = 'touch-btn py-2.5 px-3 rounded-lg font-extrabold text-sm sm:text-base transition-all bg-slate-900 text-white shadow';
+                } else {
+                    btn.className = 'touch-btn py-2.5 px-3 rounded-lg font-extrabold text-sm sm:text-base transition-all text-slate-700 hover:bg-slate-200';
+                }
+            });
+            renderClassButtons();
+        }
+
+        function renderClassButtons() {
+            const container = document.getElementById('class-grid');
+            const classList = CLASSES_BY_GRADE[selectedGrade] || [];
+
+            container.innerHTML = classList.map(cls => {
+                const isSelected = selectedClass === cls;
+                const baseStyle = 'touch-btn py-3.5 px-3 rounded-xl font-extrabold text-sm sm:text-base border-2 flex items-center justify-center gap-2 transition-all';
+                const stateStyle = isSelected
+                    ? 'bg-blue-600 text-white border-blue-700 shadow-md ring-2 ring-blue-600/30'
+                    : 'bg-slate-50 hover:bg-blue-50/70 text-slate-900 border-slate-300';
+
+                return `
+                    <button type="button" onclick="selectClass('${cls}')" class="${baseStyle} ${stateStyle}">
+                        ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>' : ''}
+                        <span>${cls}</span>
+                    </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectClass(cls) {
+            selectedClass = cls;
+            const indicator = document.getElementById('selected-class-indicator');
+            indicator.textContent = cls;
+            indicator.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-lg bg-blue-600 text-white shadow-xs';
+            
+            document.getElementById('error-class').classList.add('hidden');
+            renderClassButtons();
+        }
+
+        function renderViolationButtons() {
+            const container = document.getElementById('violation-buttons-grid');
+            container.innerHTML = STANDARD_VIOLATIONS.map(v => {
+                const isChecked = selectedViolations.has(v.label);
+                const cardStyle = isChecked
+                    ? 'bg-rose-600 text-white border-rose-700 shadow-md ring-2 ring-rose-600/25'
+                    : 'bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-300';
+                const iconBoxStyle = isChecked
+                    ? 'bg-white text-rose-600 border-white'
+                    : 'bg-white text-transparent border-slate-400';
+
+                return `
+                    <button type="button" onclick="toggleViolation('${v.label}')"
+                        class="touch-btn w-full p-3.5 sm:p-4 rounded-xl border-2 text-left flex items-center gap-3.5 transition-all ${cardStyle}">
+                        <span class="w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${iconBoxStyle}">
+                            <i data-lucide="check" class="w-5 h-5 stroke-[3]"></i>
+                        </span>
+                        <span class="font-extrabold text-sm sm:text-base leading-snug">${v.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleViolation(label) {
+            if (selectedViolations.has(label)) {
+                selectedViolations.delete(label);
+            } else {
+                selectedViolations.add(label);
+            }
+            document.getElementById('error-violation').classList.add('hidden');
+            renderViolationButtons();
+        }
+
+        function clearStudentName() {
+            const input = document.getElementById('student-name');
+            input.value = '';
+            document.getElementById('clear-name-btn').classList.add('hidden');
+            input.focus();
+        }
+
+        // Event listener input nama untuk tombol clear & hapus error
+        document.getElementById('student-name').addEventListener('input', function() {
+            const clearBtn = document.getElementById('clear-name-btn');
+            if (this.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+                document.getElementById('error-name').classList.add('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('other-violation').addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                document.getElementById('error-violation').classList.add('hidden');
+            }
+        });
+
+        // Submit Form Pelanggaran
+        document.getElementById('violation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('student-name');
+            const otherInput = document.getElementById('other-violation');
+            
+            const studentName = nameInput.value.trim().toUpperCase();
+            const otherText = otherInput.value.trim();
+
+            let isValid = true;
+
+            // Validasi 1: Nama Siswa
+            if (!studentName) {
+                document.getElementById('error-name').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-name').classList.add('hidden');
+            }
+
+            // Validasi 2: Kelas
+            if (!selectedClass) {
+                document.getElementById('error-class').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-class').classList.add('hidden');
+            }
+
+            // Validasi 3: Minimal 1 pelanggaran
+            const finalViolations = Array.from(selectedViolations);
+            if (otherText) {
+                finalViolations.push(otherText);
+            }
+
+            if (finalViolations.length === 0) {
+                document.getElementById('error-violation').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-violation').classList.add('hidden');
+            }
+
+            if (!isValid) {
+                showToast('Lengkapi data yang ditandai merah!', 'error');
+                return;
+            }
+
+            // Buat objek pencatatan dengan waktu lokal real-time
+            const now = new Date();
+            const newRecord = {
+                id: 'rec-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
+                date: getLocalDateString(now),
+                day: INDONESIAN_DAYS[now.getDay()],
+                time: getCurrentTimeHHMMSS(now),
+                studentName: studentName,
+                className: selectedClass,
+                violations: finalViolations
+            };
+
+            // Simpan ke awal array agar urutan terbaru di atas
+            records.unshift(newRecord);
+            saveRecords();
+
+            // Notifikasi berhasil
+            showToast(`Tersimpan: ${studentName} (${selectedClass})`, 'success');
+
+            // Reset Form Otomatis agar siap untuk siswa berikutnya
+            resetFormAfterSubmit();
+        });
+
+        function resetFormAfterSubmit() {
+            const nameInput = document.getElementById('student-name');
+            nameInput.value = '';
+            document.getElementById('clear-name-btn').classList.add('hidden');
+            document.getElementById('other-violation').value = '';
+            
+            selectedViolations.clear();
+            renderViolationButtons();
+
+            // Reset kelas pilihan (atau biarkan petugas memilih kelas siswa berikutnya dengan bersih)
+            selectedClass = '';
+            const indicator = document.getElementById('selected-class-indicator');
+            indicator.textContent = 'Belum dipilih';
+            indicator.className = 'text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200';
+            renderClassButtons();
+
+            // Fokus kembali ke input nama untuk kecepatan input di gerbang
+            nameInput.focus();
+        }
+
+        // --- LOGIKA TAB 2: PEMISAHAN DATA HARIAN, REKAP & RIWAYAT ---
+        function setDateFilterMode(mode) {
+            filterMode = mode;
+            const datePicker = document.getElementById('date-picker-input');
+
+            if (mode === 'today') {
+                customFilterDate = getLocalDateString();
+                datePicker.value = customFilterDate;
+            } else if (mode === 'yesterday') {
+                customFilterDate = getYesterdayDateString();
+                datePicker.value = customFilterDate;
+            } else if (mode === 'all') {
+                customFilterDate = '';
+                datePicker.value = '';
+            }
+
+            updateFilterUI();
+            renderRecords();
+        }
+
+        function onDatePickerChange(val) {
+            if (!val) {
+                setDateFilterMode('all');
+                return;
+            }
+            const todayStr = getLocalDateString();
+            const yesterdayStr = getYesterdayDateString();
+
+            customFilterDate = val;
+            if (val === todayStr) {
+                filterMode = 'today';
+            } else if (val === yesterdayStr) {
+                filterMode = 'yesterday';
+            } else {
+                filterMode = 'custom';
+            }
+
+            updateFilterUI();
+            renderRecords();
+        }
+
+        function updateFilterUI() {
+            const btnToday = document.getElementById('filter-btn-today');
+            const btnYesterday = document.getElementById('filter-btn-yesterday');
+            const btnAll = document.getElementById('filter-btn-all');
+            const label = document.getElementById('active-filter-label');
+            const datePicker = document.getElementById('date-picker-input');
+
+            const activeCls = 'touch-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-blue-600 text-white border-blue-700 shadow-xs';
+            const inactiveCls = 'touch-btn py-2.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition-all bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100';
+
+            btnToday.className = filterMode === 'today' ? activeCls : inactiveCls;
+            btnYesterday.className = filterMode === 'yesterday' ? activeCls : inactiveCls;
+            btnAll.className = filterMode === 'all' ? activeCls : inactiveCls;
+
+            if (filterMode === 'today') {
+                const todayStr = getLocalDateString();
+                datePicker.value = todayStr;
+                label.textContent = `Menampilkan data: Hari Ini (${formatIndonesianDateFull(todayStr)})`;
+            } else if (filterMode === 'yesterday') {
+                const yestStr = getYesterdayDateString();
+                datePicker.value = yestStr;
+                label.textContent = `Menampilkan data: Kemarin (${formatIndonesianDateFull(yestStr)})`;
+            } else if (filterMode === 'custom') {
+                label.textContent = `Menampilkan arsip tanggal: ${formatIndonesianDateFull(customFilterDate)}`;
+            } else {
+                label.textContent = 'Menampilkan arsip: Semua Tanggal Tercatat';
+            }
+        }
+
+        function getFilteredRecordsByDate() {
+            if (filterMode === 'today') {
+                const todayStr = getLocalDateString();
+                return records.filter(r => r.date === todayStr);
+            }
+            if (filterMode === 'yesterday') {
+                const yestStr = getYesterdayDateString();
+                return records.filter(r => r.date === yestStr);
+            }
+            if (filterMode === 'custom' && customFilterDate) {
+                return records.filter(r => r.date === customFilterDate);
+            }
+            return records;
+        }
+
+        function getMajorBadgeColor(className) {
+            if (className.includes('DKV')) return 'bg-purple-100 text-purple-900 border-purple-300';
+            if (className.includes('PSPT')) return 'bg-amber-100 text-amber-900 border-amber-300';
+            if (className.includes('MPLB')) return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+            if (className.includes('AKL')) return 'bg-blue-100 text-blue-900 border-blue-300';
+            if (className.includes('BR')) return 'bg-rose-100 text-rose-900 border-rose-300';
+            return 'bg-slate-100 text-slate-900 border-slate-300';
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderRecords();
+        }
+
+        function renderRecords() {
+            const dateFiltered = getFilteredRecordsByDate();
+            
+            // Update Statistik berdasarkan data tanggal aktif (sebelum filter search)
+            updateSummaryStats(dateFiltered);
+
+            // Filter berdasarkan pencarian nama atau kelas
+            const searchInput = document.getElementById('search-input');
+            const query = searchInput.value.trim().toLowerCase();
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            
+            if (query.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+
+            const finalDisplay = query
+                ? dateFiltered.filter(r =>
+                    r.studentName.toLowerCase().includes(query) ||
+                    r.className.toLowerCase().includes(query) ||
+                    r.violations.some(v => v.toLowerCase().includes(query))
+                )
+                : dateFiltered;
+
+            document.getElementById('filtered-count').textContent = finalDisplay.length;
+
+            const tbody = document.getElementById('records-table-body');
+            const mobileList = document.getElementById('records-mobile-list');
+            const emptyState = document.getElementById('empty-state');
+
+            if (finalDisplay.length === 0) {
+                tbody.innerHTML = '';
+                mobileList.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                document.getElementById('empty-state-desc').textContent = query
+                    ? `Tidak ditemukan siswa atau kelas dengan kata kunci "${searchInput.value}".`
+                    : 'Belum ada catatan pelanggaran siswa pada tanggal yang dipilih.';
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Render Desktop Table Rows
+            tbody.innerHTML = finalDisplay.map((rec, index) => {
+                const classBadge = getMajorBadgeColor(rec.className);
+                const violationTags = rec.violations.map(v => {
+                    const isStandard = STANDARD_VIOLATIONS.some(sv => sv.label === v);
+                    const tagStyle = isStandard
+                        ? 'bg-rose-50 text-rose-800 border-rose-200'
+                        : 'bg-amber-50 text-amber-900 border-amber-300';
+                    return `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold border ${tagStyle}">${escapeHtml(v)}</span>`;
+                }).join(' ');
+
+                const dateSub = filterMode === 'all'
+                    ? `<div class="text-xs font-bold text-blue-700">${rec.date}</div>`
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors">
+                        <td class="py-3.5 px-4 text-center font-extrabold text-slate-500">${index + 1}</td>
+                        <td class="py-3.5 px-4">
+                            ${dateSub}
+                            <div class="font-bold text-slate-900">${rec.day}</div>
+                            <div class="font-mono text-xs font-semibold text-slate-500">${rec.time}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-extrabold text-slate-900 text-base">${escapeHtml(rec.studentName)}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold border ${classBadge}">
+                                ${escapeHtml(rec.className)}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="flex flex-wrap gap-1.5">${violationTags}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <button type="button" onclick="openDeleteModal('${rec.id}')" title="Hapus data"
+                                class="touch-btn p-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Mobile Cards
+            mobileList.innerHTML = finalDisplay.map((rec, index) => {
+                const classBadge = getMajorBadgeColor(rec.className);
+                const violationTags = rec.violations.map(v => {
+                    const isStandard = STANDARD_VIOLATIONS.some(sv => sv.label === v);
+                    const tagStyle = isStandard
+                        ? 'bg-rose-50 text-rose-800 border-rose-200'
+                        : 'bg-amber-50 text-amber-900 border-amber-300';
+                    return `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold border ${tagStyle}">${escapeHtml(v)}</span>`;
+                }).join(' ');
+
+                return `
+                    <div class="p-4 flex items-start justify-between gap-3 bg-white">
+                        <div class="space-y-2 flex-1 min-w-0">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-600">#${index + 1}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold border ${classBadge}">
+                                    ${escapeHtml(rec.className)}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-500 font-mono">
+                                    ${filterMode === 'all' ? rec.date + ' • ' : ''}${rec.day}, ${rec.time}
+                                </span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-slate-900 truncate">
+                                ${escapeHtml(rec.studentName)}
+                            </h4>
+                            <div class="flex flex-wrap gap-1.5 pt-0.5">
+                                ${violationTags}
+                            </div>
+                        </div>
+                        <button type="button" onclick="openDeleteModal('${rec.id}')" aria-label="Hapus data"
+                            class="touch-btn p-3 rounded-xl bg-rose-50 active:bg-rose-600 text-rose-600 active:text-white border border-rose-200 shrink-0">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function updateSummaryStats(list) {
+            let countDasi = 0;
+            let countGesper = 0;
+            let countKaosKaki = 0;
+            let countSepatu = 0;
+            let countLainnya = 0;
+
+            const standardLabels = new Set(STANDARD_VIOLATIONS.map(v => v.label));
+
+            list.forEach(rec => {
+                rec.violations.forEach(v => {
+                    if (v === 'Tidak Menggunakan Dasi') countDasi++;
+                    else if (v === 'Tidak Menggunakan Gesper') countGesper++;
+                    else if (v === 'Kaos Kaki Pendek') countKaosKaki++;
+                    else if (v === 'Sepatu Tidak Sesuai') countSepatu++;
+                    else if (!standardLabels.has(v)) countLainnya++;
+                });
+            });
+
+            document.getElementById('stat-total').textContent = list.length;
+            document.getElementById('stat-dasi').textContent = countDasi;
+            document.getElementById('stat-gesper').textContent = countGesper;
+            document.getElementById('stat-kaoskaki').textContent = countKaosKaki;
+            document.getElementById('stat-sepatu').textContent = countSepatu;
+            document.getElementById('stat-lainnya').textContent = countLainnya;
+        }
+
+        // --- EKSPOR CSV / EXCEL (DENGAN BOM UTF-8) ---
+        function exportToCSV() {
+            const dataToExport = getFilteredRecordsByDate();
+
+            if (dataToExport.length === 0) {
+                showToast('Tidak ada data untuk diekspor pada tanggal ini!', 'error');
+                return;
+            }
+
+            // Header Kolom CSV
+            const headers = ['No', 'Tanggal', 'Hari', 'Jam', 'Nama Siswa/i', 'Kelas', 'Jenis Pelanggaran'];
+            
+            // Konversi baris (urutkan kronologis dari pagi ke siang saat diekspor)
+            const sortedForExport = [...dataToExport].reverse();
+
+            const csvRows = [
+                headers.join(','),
+                ...sortedForExport.map((rec, idx) => {
+                    const row = [
+                        idx + 1,
+                        `"${rec.date}"`,
+                        `"${rec.day}"`,
+                        `"${rec.time}"`,
+                        `"${rec.studentName.replace(/"/g, '""')}"`,
+                        `"${rec.className}"`,
+                        `"${rec.violations.join('; ').replace(/"/g, '""')}"`
+                    ];
+                    return row.join(',');
+                })
+            ];
+
+            // Tambahkan BOM UTF-8 (\uFEFF) agar Microsoft Excel otomatis mengenali encoding & pemisah
+            const csvString = '\uFEFF' + csvRows.join('\r\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            
+            // Penamaan file dinamis sesuai tanggal aktif
+            let fileSuffix = getLocalDateString();
+            if (filterMode === 'yesterday') fileSuffix = getYesterdayDateString();
+            else if (filterMode === 'custom' && customFilterDate) fileSuffix = customFilterDate;
+            else if (filterMode === 'all') fileSuffix = 'Semua_Tanggal';
+
+            const fileName = `Pelanggaran_SMKN47_JAKARTA_${fileSuffix}.csv`;
+
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', fileName);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`File ${fileName} berhasil diunduh!`, 'success');
+        }
+
+        // --- MODAL HAPUS DATA ---
+        function openDeleteModal(id) {
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            recordIdToDelete = id;
+            document.getElementById('delete-target-info').innerHTML = `
+                <div>${escapeHtml(rec.studentName)} <span class="text-blue-700">(${escapeHtml(rec.className)})</span></div>
+                <div class="text-xs font-normal text-slate-600 mt-0.5">${rec.day}, ${rec.date} • ${rec.time}</div>
+            `;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            recordIdToDelete = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', function() {
+            if (!recordIdToDelete) return;
+            records = records.filter(r => r.id !== recordIdToDelete);
+            saveRecords();
+            closeDeleteModal();
+            renderRecords();
+            showToast('Data pelanggaran berhasil dihapus.', 'success');
+        });
+
+        // --- MODAL DATA CONTOH ---
+        function openResetSampleModal() {
+            const modal = document.getElementById('sample-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetSampleModal() {
+            const modal = document.getElementById('sample-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- NOTIFIKASI TOAST ---
+        let toastTimeout = null;
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+
+            msg.textContent = message;
+
+            if (type === 'success') {
+                box.className = 'flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-2 font-extrabold text-sm sm:text-base bg-emerald-600 text-white border-emerald-400 toast-enter';
+                icon.innerHTML = '<i data-lucide="check-circle-2" class="w-6 h-6 shrink-0"></i>';
+            } else {
+                box.className = 'flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-2 font-extrabold text-sm sm:text-base bg-rose-600 text-white border-rose-400 toast-enter';
+                icon.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6 shrink-0"></i>';
+            }
+
+            container.classList.remove('hidden');
+            lucide.createIcons();
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- SECURITY HELPER (XSS ESCAPE) ---
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- INISIALISASI APLIKASI SAAT HALAMAN DIMUAT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeaderDateTime();
+            setInterval(updateHeaderDateTime, 1000);
+
+            loadRecords();
+            renderClassButtons();
+            renderViolationButtons();
+            setDateFilterMode('today');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
